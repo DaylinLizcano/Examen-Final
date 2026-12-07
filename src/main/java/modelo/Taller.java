@@ -1,0 +1,97 @@
+package modelo;
+
+import java.util.ArrayList;
+
+/**
+ * Clase contenedora del sistema: implemente aqui la logica.
+ * Use ArrayList para guardar los objetos. Cree en el paquete modelo las demas clases que necesite.
+ * NO cambie el nombre ni los parametros de estos metodos: el controlador los usa tal cual.
+ */
+public class Taller {
+    
+    private ArrayList<Orden> ordenes;
+    private ArrayList<Mecanico> mecanicos;
+    
+    public Taller(){
+        this.ordenes = new ArrayList<>();
+        this.mecanicos = new ArrayList<>();
+    }
+    
+    //METODOS PRIVADOS 
+    
+    private Mecanico buscarMecanico(String codigo){
+        for(Mecanico m: mecanicos){
+            if(m.getCodigo().equalsIgnoreCase(codigo)){
+                return m;
+            }
+        }
+        return null;
+    }
+    
+    private Orden buscarOrden(String placa){
+        for(Orden o: ordenes){
+            if(o.getPlaca().equalsIgnoreCase(placa)){
+                return o;
+            }
+        }
+        return null;
+    }
+    
+    private int cantidadOrdenes(String placa){
+        int contador = 0;
+        for()
+    }
+
+    // RF1. Mecanicos - boton "Registrar mecanico"
+    public String registrarMecanico(String codigo, String nombre, String especialidad, String nivel, int maxOrdenes) {
+        
+        if(codigo == null || codigo.isEmpty() || nombre == null || nombre.isEmpty()){
+            return "ERROR: el codigo y el nombre son obligatorios";
+        }
+        
+        if(buscarMecanico(codigo) != null){
+            return "ERROR: " + codigo + " ya existe";
+        }
+        
+        if(maxOrdenes < 1 || maxOrdenes > 8){
+            return "ERROR: las ordenes van de 1 a 8";
+        }
+        
+        Mecanico nuevo = new Mecanico(codigo, nombre, especialidad, nivel, maxOrdenes);
+        mecanicos.add(nuevo);
+        
+        return "registrarMecanico: " + nuevo.getCodigo();
+    }
+    // RF1. Mecanicos - boton "Ver estado"
+    public String verEstado() {
+        
+        if(mecanicos.isEmpty()){
+            return "No hay mecanicos";
+        }
+        
+        String mensaje = "---MECANICOS---";
+        
+        for(Mecanico m: mecanicos){
+            mensaje = mensaje + m.getCodigo() + " Nombre: " + m.getNombre() + "Especialidad: " + m.getEspecialidad() + " Nivel: " + m.getNivel() + " Estado: " + m.getEstado() +" Ordenes: " + m.getMaxOrdenes() + "Lista de Ordenes: " + m.getOrdenes() + "\n";    
+        }
+        
+        mensaje = mensaje + "---ORDENES---";
+        if(ordenes.isEmpty()){
+            mensaje = mensaje + "No hay ordenes";
+        }
+        else {
+            for(Orden o: ordenes){
+                mensaje = mensaje + o.getConsecutivo() + " Placa: " + o.getPlaca() +  "Cliente: " + o.getCliente() + "Especialidad: " + o.getEspecialidad() + "Mecanico: " + o.getMecanico().getCodigo() + "Estado: " + o.getEstado() + "\n";
+            }
+        }
+        return "verEstado: sin implementar";
+    }
+    // RF2. Registrar orden - boton "Registrar orden"
+    public String registrarOrden(String placa, String cliente, int cilindraje, String especialidad) {
+        return "registrarOrden: sin implementar";
+    }
+    // RF3. Incapacidad de mecanico - boton "Registrar incapacidad"
+    public String incapacitarMecanico(String codigo) {
+        return "incapacitarMecanico: sin implementar";
+    }
+}
