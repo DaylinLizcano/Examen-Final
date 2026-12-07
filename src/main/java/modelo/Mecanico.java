@@ -67,7 +67,7 @@ public class Mecanico {
     public void setEstado(String estado) {
         this.estado = estado;
     }
-
+   
     @Override
     public String toString() {
         return "Mecanico{" + "codigo=" + codigo + ", nombre=" + nombre + ", especialidad=" + especialidad + ", nivel=" + nivel + ", maxOrdenes=" + maxOrdenes + ", estado=" + estado + '}';
