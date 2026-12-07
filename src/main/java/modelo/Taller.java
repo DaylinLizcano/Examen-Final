@@ -11,10 +11,12 @@ public class Taller {
     
     private ArrayList<Orden> ordenes;
     private ArrayList<Mecanico> mecanicos;
+    int consecutivo;
     
     public Taller(){
         this.ordenes = new ArrayList<>();
         this.mecanicos = new ArrayList<>();
+        this.consecutivo = consecutivo;
     }
     
     //METODOS PRIVADOS 
@@ -132,11 +134,17 @@ public class Taller {
         
         Mecanico eledigo = buscarConMenosOrdenes(cilindraje);
         
-        if( elegido )
+        if( elegido == null ){
+            return "ERROR: no hay un mecanico elegido";
+        }
                 
-             
+         Orden nuevo = new Orden(cilindraje, placa, cliente, cilindraje, especialidad, eledigo, placa);
+         consecutivo ++;
+         elegido.setEstado("ASIGNADA");
+         
+         ordenes.add(nuevo);
         
-        
+
         return "registrarOrden: sin implementar";
     }
     // RF3. Incapacidad de mecanico - boton "Registrar incapacidad"
@@ -150,7 +158,9 @@ public class Taller {
             return "ERROR: el codigo ya existe";
         }
         
-        if()
+        if(!codigo.equalsIgnoreCase("DISPONIBLE")){
+            return "ERROR: el codigo no esta dispnible ";
+        }
         return "incapacitarMecanico: sin implementar";
     }
 }
